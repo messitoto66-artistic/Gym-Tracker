@@ -1,6 +1,6 @@
 {
   "version": "5.0",
-  "updatedAt": "28/11/2026 15:33:00",
+  "updatedAt": "01/12/2026 07:26:15",
   "homeConfig": {
     "userName": "Galouuu",
     "title": "MOOONSTRE",
@@ -245,7 +245,7 @@
         {
           "id": "legs_1",
           "title": "Quadriceps Fessiers",
-          "sets": 4,
+          "sets": 3,
           "repsMin": 8,
           "repsMax": 10,
           "rir": "1-2",
@@ -255,14 +255,16 @@
             "Presse à cuisses 45°",
             "Hack Squat / Pendulum Squat"
           ],
-          "activeVariantIndex": 1
+          "activeVariantIndex": 0,
+          "step": 1,
+          "exoType": "weight"
         },
         {
           "id": "legs_2",
           "title": "Ischios Fessiers",
           "sets": 3,
-          "repsMin": 8,
-          "repsMax": 10,
+          "repsMin": 10,
+          "repsMax": 12,
           "rir": "1-2",
           "rest": 120,
           "hasWarmupRamp": false,
@@ -271,7 +273,9 @@
             "Hip Thrust lourd",
             "RDL halteres"
           ],
-          "activeVariantIndex": 2
+          "activeVariantIndex": 2,
+          "step": 1,
+          "exoType": "weight"
         },
         {
           "id": "legs_3",
@@ -317,7 +321,7 @@
             "Mollets à la presse",
             "Mollets assis"
           ],
-          "activeVariantIndex": 2
+          "activeVariantIndex": 0
         },
         {
           "id": "legs_6",
@@ -399,9 +403,10 @@
           "rest": 90,
           "hasWarmupRamp": false,
           "variants": [
-            "Tirage horizontal poulie prise large"
+            "Tirage horizontal poulie prise large",
+            "Prise large 2 bras"
           ],
-          "activeVariantIndex": 0
+          "activeVariantIndex": 1
         },
         {
           "id": "up_5",
@@ -557,7 +562,9 @@
     "2026-11-23": "legs",
     "2026-11-24": "upper",
     "2026-11-27": "push",
-    "2026-11-28": "pull"
+    "2026-11-28": "pull",
+    "2026-11-29": "legs",
+    "2026-11-30": "upper"
   },
   "machineLibrary": {
     "developpe_incline_30_halteres": {
@@ -744,7 +751,7 @@
     },
     "rdl_halteres": {
       "name": "RDL halteres",
-      "note": ""
+      "note": "Par main 🖐️"
     },
     "mollets_assis": {
       "name": "Mollets assis",
@@ -761,6 +768,10 @@
     "adducteurs": {
       "name": "Adducteurs",
       "note": ""
+    },
+    "prise_large_2_bras": {
+      "name": "Prise large 2 bras",
+      "note": "Poids par bras"
     }
   },
   "machineLogs": {
@@ -1065,6 +1076,27 @@
         ],
         "best1RM": 7.5,
         "tonnage": 195
+      },
+      {
+        "dateKey": "2026-11-30",
+        "displayDate": "30/11",
+        "machineName": "Élévations latérales poulie basse",
+        "sets": [
+          {
+            "weight": "5",
+            "reps": "13"
+          },
+          {
+            "weight": "5",
+            "reps": "15"
+          },
+          {
+            "weight": "5",
+            "reps": "12"
+          }
+        ],
+        "best1RM": 7.5,
+        "tonnage": 200
       }
     ],
     "extensions_triceps_poulie_haute": [
@@ -1723,6 +1755,27 @@
         ],
         "best1RM": 26,
         "tonnage": 530
+      },
+      {
+        "dateKey": "2026-11-30",
+        "displayDate": "30/11",
+        "machineName": "Développé militaire haltères",
+        "sets": [
+          {
+            "weight": "20",
+            "reps": "10"
+          },
+          {
+            "weight": "20",
+            "reps": "10"
+          },
+          {
+            "weight": "20",
+            "reps": "10"
+          }
+        ],
+        "best1RM": 26.7,
+        "tonnage": 600
       }
     ],
     "presse_a_cuisses_45": [
@@ -2192,6 +2245,27 @@
         ],
         "best1RM": 6.7,
         "tonnage": 150
+      },
+      {
+        "dateKey": "2026-11-30",
+        "displayDate": "30/11",
+        "machineName": "Tractions prise neutre lestées",
+        "sets": [
+          {
+            "weight": "6",
+            "reps": "8"
+          },
+          {
+            "weight": "6",
+            "reps": "8"
+          },
+          {
+            "weight": "6",
+            "reps": "8"
+          }
+        ],
+        "best1RM": 7.6,
+        "tonnage": 144
       }
     ],
     "curl_incline_halteres": [
@@ -2940,6 +3014,27 @@
         ],
         "best1RM": 56,
         "tonnage": 1400
+      },
+      {
+        "dateKey": "2026-11-29",
+        "displayDate": "29/11",
+        "machineName": "Leg curl assis ou allongé",
+        "sets": [
+          {
+            "weight": "40",
+            "reps": "12"
+          },
+          {
+            "weight": "40",
+            "reps": "12"
+          },
+          {
+            "weight": "43",
+            "reps": "12"
+          }
+        ],
+        "best1RM": 60.2,
+        "tonnage": 1476
       }
     ],
     "fentes_bulgares_halteres": [
@@ -3689,6 +3784,27 @@
         ],
         "best1RM": 138.7,
         "tonnage": 2704
+      },
+      {
+        "dateKey": "2026-11-29",
+        "displayDate": "29/11",
+        "machineName": "Hack Squat / Pendulum Squat",
+        "sets": [
+          {
+            "weight": "110",
+            "reps": "9"
+          },
+          {
+            "weight": "100",
+            "reps": "10"
+          },
+          {
+            "weight": "100",
+            "reps": "10"
+          }
+        ],
+        "best1RM": 143,
+        "tonnage": 2990
       }
     ],
     "developpe_couche_0_halteres": [
@@ -3880,6 +3996,27 @@
         ],
         "best1RM": 41.9,
         "tonnage": 612
+      },
+      {
+        "dateKey": "2026-11-30",
+        "displayDate": "30/11",
+        "machineName": "Développé couché 0° haltères",
+        "sets": [
+          {
+            "weight": "35",
+            "reps": "9"
+          },
+          {
+            "weight": "35",
+            "reps": "6"
+          },
+          {
+            "weight": "30",
+            "reps": "10"
+          }
+        ],
+        "best1RM": 45.5,
+        "tonnage": 825
       }
     ],
     "developpe_machine": [
@@ -4182,6 +4319,27 @@
         "oneRM": 45,
         "best1RM": 45,
         "tonnage": 1800
+      },
+      {
+        "dateKey": "2026-11-29",
+        "displayDate": "29/11",
+        "machineName": "Mollets debout machine",
+        "sets": [
+          {
+            "weight": "30",
+            "reps": "15"
+          },
+          {
+            "weight": "30",
+            "reps": "15"
+          },
+          {
+            "weight": "30",
+            "reps": "15"
+          }
+        ],
+        "best1RM": 45,
+        "tonnage": 1350
       }
     ],
     "crunch_poulie_haute": [
@@ -4483,6 +4641,27 @@
         ],
         "best1RM": 63,
         "tonnage": 1890
+      },
+      {
+        "dateKey": "2026-11-29",
+        "displayDate": "29/11",
+        "machineName": "Leg extension machine",
+        "sets": [
+          {
+            "weight": "43",
+            "reps": "12"
+          },
+          {
+            "weight": "43",
+            "reps": "13"
+          },
+          {
+            "weight": "43",
+            "reps": "15"
+          }
+        ],
+        "best1RM": 64.5,
+        "tonnage": 1720
       }
     ],
     "souleve_de_terre_conventionnel": [
@@ -4852,6 +5031,27 @@
         ],
         "best1RM": 16.8,
         "tonnage": 384
+      },
+      {
+        "dateKey": "2026-11-30",
+        "displayDate": "30/11",
+        "machineName": "Biceps halteres",
+        "sets": [
+          {
+            "weight": "12",
+            "reps": "12"
+          },
+          {
+            "weight": "12",
+            "reps": "12"
+          },
+          {
+            "weight": "12",
+            "reps": "9"
+          }
+        ],
+        "best1RM": 16.8,
+        "tonnage": 396
       }
     ],
     "rdl_halteres": [
@@ -4896,6 +5096,27 @@
         ],
         "best1RM": 32,
         "tonnage": 720
+      },
+      {
+        "dateKey": "2026-11-29",
+        "displayDate": "29/11",
+        "machineName": "RDL halteres",
+        "sets": [
+          {
+            "weight": "26",
+            "reps": "12"
+          },
+          {
+            "weight": "26",
+            "reps": "12"
+          },
+          {
+            "weight": "26",
+            "reps": "12"
+          }
+        ],
+        "best1RM": 36.4,
+        "tonnage": 936
       }
     ],
     "mollets_assis": [
@@ -4992,6 +5213,27 @@
         ],
         "best1RM": 22.5,
         "tonnage": 630
+      },
+      {
+        "dateKey": "2026-11-29",
+        "displayDate": "29/11",
+        "machineName": "Abdos machine",
+        "sets": [
+          {
+            "weight": "15",
+            "reps": "15"
+          },
+          {
+            "weight": "15",
+            "reps": "15"
+          },
+          {
+            "weight": "15",
+            "reps": "15"
+          }
+        ],
+        "best1RM": 22.5,
+        "tonnage": 675
       }
     ],
     "triceps_poulie_basse": [
@@ -5059,6 +5301,29 @@
         ],
         "best1RM": 6.8,
         "tonnage": 155
+      }
+    ],
+    "prise_large_2_bras": [
+      {
+        "dateKey": "2026-11-30",
+        "displayDate": "30/11",
+        "machineName": "Prise large 2 bras",
+        "sets": [
+          {
+            "weight": "35",
+            "reps": "10"
+          },
+          {
+            "weight": "35",
+            "reps": "12"
+          },
+          {
+            "weight": "35",
+            "reps": "12"
+          }
+        ],
+        "best1RM": 49,
+        "tonnage": 1190
       }
     ]
   },
@@ -5241,6 +5506,30 @@
       "carbs": 0,
       "fats": 0,
       "meals": []
+    },
+    "2026-11-29": {
+      "water": 0,
+      "kcal": 0,
+      "prot": 0,
+      "carbs": 0,
+      "fats": 0,
+      "meals": []
+    },
+    "2026-11-30": {
+      "water": 0,
+      "kcal": 0,
+      "prot": 0,
+      "carbs": 0,
+      "fats": 0,
+      "meals": []
+    },
+    "2026-12-01": {
+      "water": 0,
+      "kcal": 0,
+      "prot": 0,
+      "carbs": 0,
+      "fats": 0,
+      "meals": []
     }
   },
   "favMeals": [
@@ -5286,7 +5575,7 @@
   ],
   "meta": {
     "weight": 71,
-    "sessions": 30,
-    "lastMachine": "Banc à lombaires lesté"
+    "sessions": 32,
+    "lastMachine": "Biceps halteres"
   }
 }
