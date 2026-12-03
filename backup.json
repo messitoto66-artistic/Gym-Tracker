@@ -1,6 +1,6 @@
 {
   "version": "5.0",
-  "updatedAt": "03/12/2026 08:13:46",
+  "updatedAt": "03/12/2026 18:26:12",
   "homeConfig": {
     "userName": "Galouuu",
     "title": "MOOONSTRE",
@@ -582,7 +582,8 @@
     "2026-11-28": "pull",
     "2026-11-29": "legs",
     "2026-11-30": "upper",
-    "2026-12-02": "lower"
+    "2026-12-02": "lower",
+    "2026-12-03": "pull"
   },
   "machineLibrary": {
     "developpe_incline_30_halteres": {
@@ -1379,6 +1380,27 @@
         ],
         "best1RM": 28,
         "tonnage": 660
+      },
+      {
+        "dateKey": "2026-12-03",
+        "displayDate": "03/12",
+        "machineName": "Barbell Curl barre EZ",
+        "sets": [
+          {
+            "weight": "20",
+            "reps": "12"
+          },
+          {
+            "weight": "20",
+            "reps": "12"
+          },
+          {
+            "weight": "20",
+            "reps": "12"
+          }
+        ],
+        "best1RM": 28,
+        "tonnage": 720
       }
     ],
     "oiseau_machine_halteres": [
@@ -2725,6 +2747,27 @@
         ],
         "best1RM": 19.6,
         "tonnage": 504
+      },
+      {
+        "dateKey": "2026-12-03",
+        "displayDate": "03/12",
+        "machineName": "Banc à lombaires lesté",
+        "sets": [
+          {
+            "weight": "15",
+            "reps": "10"
+          },
+          {
+            "weight": "15",
+            "reps": "10"
+          },
+          {
+            "weight": "15",
+            "reps": "10"
+          }
+        ],
+        "best1RM": 20,
+        "tonnage": 450
       }
     ],
     "rowing_haltere_bucheron": [
@@ -2845,6 +2888,27 @@
         ],
         "best1RM": 29.3,
         "tonnage": 660
+      },
+      {
+        "dateKey": "2026-12-03",
+        "displayDate": "03/12",
+        "machineName": "Rowing haltère bûcheron",
+        "sets": [
+          {
+            "weight": "23",
+            "reps": "12"
+          },
+          {
+            "weight": "23",
+            "reps": "12"
+          },
+          {
+            "weight": "23",
+            "reps": "12"
+          }
+        ],
+        "best1RM": 32.2,
+        "tonnage": 828
       }
     ],
     "leg_curl_assis_ou_allonge": [
@@ -3341,6 +3405,27 @@
         ],
         "best1RM": 73.3,
         "tonnage": 1540
+      },
+      {
+        "dateKey": "2026-12-03",
+        "displayDate": "03/12",
+        "machineName": "Tirage horizontal poulie prise large",
+        "sets": [
+          {
+            "weight": "55",
+            "reps": "12"
+          },
+          {
+            "weight": "55",
+            "reps": "12"
+          },
+          {
+            "weight": "55",
+            "reps": "10"
+          }
+        ],
+        "best1RM": 77,
+        "tonnage": 1870
       }
     ],
     "tirage_vertical_poitrine_prise_large": [
@@ -3612,6 +3697,27 @@
         ],
         "best1RM": 13.3,
         "tonnage": 260
+      },
+      {
+        "dateKey": "2026-12-03",
+        "displayDate": "03/12",
+        "machineName": "Tractions pronation lestées",
+        "sets": [
+          {
+            "weight": "10",
+            "reps": "10"
+          },
+          {
+            "weight": "10",
+            "reps": "10"
+          },
+          {
+            "weight": "10",
+            "reps": "10"
+          }
+        ],
+        "best1RM": 13.3,
+        "tonnage": 300
       }
     ],
     "hack_squat_pendulum_squat": [
@@ -4890,6 +4996,27 @@
         ],
         "best1RM": 33,
         "tonnage": 860
+      },
+      {
+        "dateKey": "2026-12-03",
+        "displayDate": "03/12",
+        "machineName": "Face-pull poulie",
+        "sets": [
+          {
+            "weight": "23",
+            "reps": "15"
+          },
+          {
+            "weight": "22",
+            "reps": "15"
+          },
+          {
+            "weight": "22",
+            "reps": "15"
+          }
+        ],
+        "best1RM": 34.5,
+        "tonnage": 1005
       }
     ],
     "superset_bras_ez_dips": [
@@ -5767,7 +5894,7 @@
   ],
   "meta": {
     "weight": 71,
-    "sessions": 33,
-    "lastMachine": "Abducteurs"
+    "sessions": 34,
+    "lastMachine": "Banc à lombaires lesté"
   }
 }
