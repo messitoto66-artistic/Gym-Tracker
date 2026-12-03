@@ -1,6 +1,6 @@
 {
   "version": "5.0",
-  "updatedAt": "01/12/2026 07:26:15",
+  "updatedAt": "03/12/2026 08:13:46",
   "homeConfig": {
     "userName": "Galouuu",
     "title": "MOOONSTRE",
@@ -457,7 +457,7 @@
             "Fentes bulgares haltères",
             "Presse unilatérale"
           ],
-          "activeVariantIndex": 0
+          "activeVariantIndex": 1
         },
         {
           "id": "low_2",
@@ -469,9 +469,10 @@
           "rest": 120,
           "hasWarmupRamp": false,
           "variants": [
-            "Hip Thrust lourd"
+            "Hip Thrust lourd",
+            "RDL halteres"
           ],
-          "activeVariantIndex": 0
+          "activeVariantIndex": 1
         },
         {
           "id": "low_3",
@@ -528,6 +529,22 @@
             "Abdos machine"
           ],
           "activeVariantIndex": 0
+        },
+        {
+          "id": "exo_1796243336119",
+          "title": "Abducteurs",
+          "sets": 3,
+          "repsMin": 12,
+          "repsMax": 15,
+          "rir": "1-2",
+          "rest": 90,
+          "exoType": "weight",
+          "step": 1,
+          "hasWarmupRamp": false,
+          "variants": [
+            "Abducteurs"
+          ],
+          "activeVariantIndex": 0
         }
       ]
     }
@@ -564,7 +581,8 @@
     "2026-11-27": "push",
     "2026-11-28": "pull",
     "2026-11-29": "legs",
-    "2026-11-30": "upper"
+    "2026-11-30": "upper",
+    "2026-12-02": "lower"
   },
   "machineLibrary": {
     "developpe_incline_30_halteres": {
@@ -712,7 +730,8 @@
       "name": "Fentes bulgares haltères"
     },
     "presse_unilaterale": {
-      "name": "Presse unilatérale"
+      "name": "Presse unilatérale",
+      "note": "Presse horizontale à une jambe 🦵"
     },
     "rdl_unilateral_haltere": {
       "name": "RDL unilatéral haltère"
@@ -772,6 +791,10 @@
     "prise_large_2_bras": {
       "name": "Prise large 2 bras",
       "note": "Poids par bras"
+    },
+    "abducteurs": {
+      "name": "Abducteurs",
+      "note": ""
     }
   },
   "machineLogs": {
@@ -3035,6 +3058,27 @@
         ],
         "best1RM": 60.2,
         "tonnage": 1476
+      },
+      {
+        "dateKey": "2026-12-02",
+        "displayDate": "02/12",
+        "machineName": "Leg curl assis ou allongé",
+        "sets": [
+          {
+            "weight": "30",
+            "reps": "15"
+          },
+          {
+            "weight": "30",
+            "reps": "15"
+          },
+          {
+            "weight": "30",
+            "reps": "15"
+          }
+        ],
+        "best1RM": 45,
+        "tonnage": 1350
       }
     ],
     "fentes_bulgares_halteres": [
@@ -4340,6 +4384,27 @@
         ],
         "best1RM": 45,
         "tonnage": 1350
+      },
+      {
+        "dateKey": "2026-12-02",
+        "displayDate": "02/12",
+        "machineName": "Mollets debout machine",
+        "sets": [
+          {
+            "weight": "31",
+            "reps": "12"
+          },
+          {
+            "weight": "31",
+            "reps": "12"
+          },
+          {
+            "weight": "31",
+            "reps": "12"
+          }
+        ],
+        "best1RM": 43.4,
+        "tonnage": 1116
       }
     ],
     "crunch_poulie_haute": [
@@ -5117,6 +5182,27 @@
         ],
         "best1RM": 36.4,
         "tonnage": 936
+      },
+      {
+        "dateKey": "2026-12-02",
+        "displayDate": "02/12",
+        "machineName": "RDL halteres",
+        "sets": [
+          {
+            "weight": "27",
+            "reps": "10"
+          },
+          {
+            "weight": "27",
+            "reps": "12"
+          },
+          {
+            "weight": "27",
+            "reps": "10"
+          }
+        ],
+        "best1RM": 37.8,
+        "tonnage": 864
       }
     ],
     "mollets_assis": [
@@ -5234,6 +5320,27 @@
         ],
         "best1RM": 22.5,
         "tonnage": 675
+      },
+      {
+        "dateKey": "2026-12-02",
+        "displayDate": "02/12",
+        "machineName": "Abdos machine",
+        "sets": [
+          {
+            "weight": "16",
+            "reps": "10"
+          },
+          {
+            "weight": "16",
+            "reps": "10"
+          },
+          {
+            "weight": "16",
+            "reps": "10"
+          }
+        ],
+        "best1RM": 21.3,
+        "tonnage": 480
       }
     ],
     "triceps_poulie_basse": [
@@ -5324,6 +5431,75 @@
         ],
         "best1RM": 49,
         "tonnage": 1190
+      }
+    ],
+    "presse_unilaterale": [
+      {
+        "dateKey": "2026-12-02",
+        "displayDate": "02/12",
+        "machineName": "Presse unilatérale",
+        "sets": [
+          {
+            "weight": "40",
+            "reps": "12"
+          },
+          {
+            "weight": "40",
+            "reps": "12"
+          },
+          {
+            "weight": "40",
+            "reps": "12"
+          }
+        ],
+        "best1RM": 56,
+        "tonnage": 1440
+      }
+    ],
+    "adducteurs": [
+      {
+        "dateKey": "2026-12-02",
+        "displayDate": "02/12",
+        "machineName": "Adducteurs",
+        "sets": [
+          {
+            "weight": "20",
+            "reps": "15"
+          },
+          {
+            "weight": "30",
+            "reps": "15"
+          },
+          {
+            "weight": "40",
+            "reps": "15"
+          }
+        ],
+        "best1RM": 60,
+        "tonnage": 1350
+      }
+    ],
+    "abducteurs": [
+      {
+        "dateKey": "2026-12-02",
+        "displayDate": "02/12",
+        "machineName": "Abducteurs",
+        "sets": [
+          {
+            "weight": "30",
+            "reps": "15"
+          },
+          {
+            "weight": "50",
+            "reps": "15"
+          },
+          {
+            "weight": "60",
+            "reps": "14"
+          }
+        ],
+        "best1RM": 88,
+        "tonnage": 2040
       }
     ]
   },
@@ -5530,6 +5706,22 @@
       "carbs": 0,
       "fats": 0,
       "meals": []
+    },
+    "2026-12-02": {
+      "water": 0,
+      "kcal": 0,
+      "prot": 0,
+      "carbs": 0,
+      "fats": 0,
+      "meals": []
+    },
+    "2026-12-03": {
+      "water": 0,
+      "kcal": 0,
+      "prot": 0,
+      "carbs": 0,
+      "fats": 0,
+      "meals": []
     }
   },
   "favMeals": [
@@ -5575,7 +5767,7 @@
   ],
   "meta": {
     "weight": 71,
-    "sessions": 32,
-    "lastMachine": "Biceps halteres"
+    "sessions": 33,
+    "lastMachine": "Abducteurs"
   }
 }
