@@ -1,10 +1,11 @@
-// sw.js — Service Worker pour exécution 100% Hors-Ligne sur iPhone (V6.3)
-const CACHE_NAME = 'Gym-Tracker-v6.3';
+// sw.js — Service Worker pour exécution 100% Hors-Ligne sur iPhone (V6.5)
+const CACHE_NAME = 'Gym-Tracker-v6.5';
 const ASSETS = [
     './',
     './index.html',
     './style.css',
     './programData.js',
+    './exerciseCatalog.js',
     './app.js',
     './manifest.json',
     './icon.svg'
@@ -28,11 +29,22 @@ self.addEventListener('activate', event => {
     self.clients.claim();
 });
 
-// Stratégie "Network First, fallback to Cache" :
-// Si tu as de la 4G, il prend la dernière version sur GitHub. Si tu es en sous-sol sans réseau, il ouvre le cache instantanément !
+// Stratégie "Cache First" pour les visuels SVG locaux, "Network First" pour le code
 self.addEventListener('fetch', event => {
     const url = event.request.url || '';
-    if (url.includes('api.github.com') || url.includes('world.openfoodfacts.org')) return;
+    if (url.includes('api.github.com') || url.includes('world.openfoodfacts.org') || url.includes('backup.json')) return;
+    if (url.includes('/assets/machines/')) {
+        event.respondWith(
+            caches.match(event.request).then(cached => cached || fetch(event.request).then(res => {
+                if (res && res.ok) {
+                    const clone = res.clone();
+                    caches.open(CACHE_NAME).then(cache => cache.put(event.request, clone));
+                }
+                return res;
+            }).catch(() => Response.error()))
+        );
+        return;
+    }
     event.respondWith(
         fetch(event.request)
             .then(response => {

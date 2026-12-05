@@ -77,7 +77,7 @@
                             <div class="dash-workout-sub" id="home-next-sub">Pecs · Épaules · Triceps</div>
                             <span id="home-workout-count" style="display:none;"></span>
                         </div>
-                        <button class="hero-action-btn" id="home-gym-btn" onclick="switchTab('gym')">Commencer ›</button>
+                        <button class="hero-action-btn" id="home-gym-btn" onclick="startWorkoutSessionFromHome()">Commencer ›</button>
                     </div>
                 </div>
             </div>
@@ -164,63 +164,146 @@
     </section>
 
     <!-- =========================================================
-         VUE 2 : MODE GYM (C1, C2, C3, C5, C7)
+         VUE 2 : MODE GYM (HUB PROGRAMMES + MACHINES + SÉANCE V6.4)
     ========================================================== -->
     <section id="view-gym" class="app-view">
-        
-        <nav id="day-selector-bar" class="day-selector"></nav>
 
-        <div class="gym-session-bar">
-            <span class="pill" id="gym-duration-pill" onclick="resetGymSessionTimer()" title="Durée de la séance en cours (cliquer pour remettre à zéro)">⏱ Séance : 0 min</span>
-            <label class="gym-date-label">
-                <span>📅</span>
-                <input type="date" id="gym-session-date" class="gym-date-input" aria-label="Date de la séance">
-            </label>
-        </div>
-
-        <div id="workout-container" class="cards-stack"></div>
-
-        <div class="gym-save-zone">
-            <button class="primary-btn" id="gym-save-btn" onclick="saveWorkoutSession()">Valider & Sauvegarder la séance</button>
-        </div>
-
-        <div style="text-align:center; margin-top:4px;">
-            <button class="mini-tool-btn" onclick="toggleGymAdminDrawer()" style="padding:8px 16px; border-radius:var(--radius-pill);">
-                🛠️ Gérer ou modifier cette séance
-            </button>
-        </div>
-
-        <div id="gym-admin-drawer" class="settings-drawer">
-            <div class="program-toolbar" style="margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid var(--border);">
-                <label class="color-picker-badge">
-                    🎨 Couleur
-                    <input type="color" id="workout-color-picker" onchange="changeCurrentWorkoutColor(this.value)">
-                </label>
-                <div style="display:flex; gap:6px;">
-                    <button class="mini-tool-btn" onclick="renameCurrentWorkout()">Renommer</button>
-                    <button class="mini-tool-btn danger" onclick="deleteCurrentWorkout()">Supprimer</button>
+        <!-- SOUS-VUE 2A : HUB PROGRAMMES & CATALOGUE MACHINES -->
+        <div id="gym-hub-view">
+            <!-- Hero Raccourci Séance du Jour -->
+            <div class="dash-card gym-hub-hero" id="gym-hub-hero">
+                <div class="gym-hub-hero-top">
+                    <span class="hero-pill">SÉANCE RECOMMANDÉE</span>
+                    <div style="display:flex; align-items:center; gap:6px;">
+                        <span class="pill green" id="gym-hub-draft-pill" style="display:none;">En cours</span>
+                        <button class="mini-tool-btn" onclick="openTrainingGuideModal()" title="Guide séries, repos & RIR">📖 Guide</button>
+                    </div>
+                </div>
+                <div class="gym-hub-hero-main">
+                    <div style="min-width:0; flex:1;">
+                        <div class="dash-workout-title" id="gym-hub-next-title">Push</div>
+                        <div class="dash-workout-sub" id="gym-hub-next-sub">Pecs · Épaules · Triceps</div>
+                    </div>
+                    <button class="hero-action-btn" id="gym-hub-launch-btn" onclick="launchRecommendedSession()">▶ Lancer</button>
                 </div>
             </div>
 
-            <span class="card-title">Ajouter un exercice</span>
-            <div style="margin-top:10px; display:flex; flex-direction:column; gap:8px;">
-                <input type="text" id="new-exo-title" class="clean-input" placeholder="1. Titre de l'exercice (ex: Isolation Biceps...)">
-                <select id="library-machine-select" class="machine-select" onchange="onSelectLibraryMachine(this.value)">
-                    <option value="">-- Choisir une machine dans ma bibliothèque --</option>
-                </select>
-                <input type="text" id="new-exo-machine" class="clean-input" placeholder="2. Nom de la machine (ex: Curl Barre EZ...)">
-                <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:6px;">
-                    <input type="number" id="new-exo-sets" class="clean-input" placeholder="Séries" value="3" style="text-align:center;">
-                    <input type="number" id="new-exo-min" class="clean-input" placeholder="Min" value="8" style="text-align:center;">
-                    <input type="number" id="new-exo-max" class="clean-input" placeholder="Max" value="12" style="text-align:center;">
-                    <input type="number" id="new-exo-rest" class="clean-input" placeholder="Repos(s)" value="90" style="text-align:center;">
+            <!-- Bloc Programmes -->
+            <div class="block-group" style="margin-top:16px;">
+                <div class="block-section-header">
+                    <span class="section-title-label">Mes Programmes</span>
+                    <button class="mini-tool-btn" onclick="openProgramGroupModal()">+ Programme</button>
                 </div>
-                <select id="new-exo-type" class="machine-select">
-                    <option value="weight">Type : Poids + Reps (kg)</option>
-                    <option value="bodyweight">Type : Poids du corps (reps)</option>
-                    <option value="time">Type : Gainage / Temps (sec)</option>
-                </select>
-                <button class="secondary-btn" onclick="addExerciseToCurrentWorkout()">+ Ajouter à la séance</button>
+                <div id="gym-programs-list" class="program-groups-grid"></div>
+            </div>
+
+            <!-- Bloc Catalogue Machines & Stats -->
+            <div class="block-group" style="margin-top:18px;">
+                <div class="block-section-header">
+                    <span class="section-title-label">Machines & Exercices</span>
+                    <span class="pill" id="gym-catalog-count">0 machine</span>
+                </div>
+
+                <div class="catalog-toolbar">
+                    <input type="search" id="machine-catalog-search" class="clean-input" placeholder="🔍 Rechercher une machine (ex: Pec Deck, Squat...)" oninput="renderMachineCatalog()">
+                    <div class="muscle-filter-pills" id="machine-muscle-filters">
+                        <button class="filter-pill active" data-muscle="all" onclick="setCatalogMuscleFilter('all', this)">Tout</button>
+                        <button class="filter-pill" data-muscle="pec" onclick="setCatalogMuscleFilter('pec', this)">Pecs</button>
+                        <button class="filter-pill" data-muscle="dos" onclick="setCatalogMuscleFilter('dos', this)">Dos</button>
+                        <button class="filter-pill" data-muscle="epa" onclick="setCatalogMuscleFilter('epa', this)">Épaules</button>
+                        <button class="filter-pill" data-muscle="bra" onclick="setCatalogMuscleFilter('bra', this)">Bras</button>
+                        <button class="filter-pill" data-muscle="leg" onclick="setCatalogMuscleFilter('leg', this)">Jambes</button>
+                        <button class="filter-pill" data-muscle="abs" onclick="setCatalogMuscleFilter('abs', this)">Abdos</button>
+                    </div>
+                </div>
+
+                <div id="machine-catalog-grid" class="machine-catalog-grid"></div>
+            </div>
+        </div>
+
+        <!-- SOUS-VUE 2B : SÉANCE ACTIVE -->
+        <div id="gym-session-view" style="display:none;">
+            <div class="gym-session-top-nav">
+                <button class="mini-tool-btn gym-back-hub-btn" onclick="returnToGymHub()">← Programmes & Machines</button>
+                <div style="display:flex; align-items:center; gap:6px;">
+                    <span class="pill" id="gym-active-group-pill">Programme</span>
+                    <button class="mini-tool-btn" onclick="openTrainingGuideModal()" title="Guide rapide">📖</button>
+                </div>
+            </div>
+
+            <nav id="day-selector-bar" class="day-selector"></nav>
+
+            <div class="gym-session-bar">
+                <span class="pill" id="gym-duration-pill" onclick="resetGymSessionTimer()" title="Durée de la séance en cours (cliquer pour remettre à zéro)">⏱ Séance : 0 min</span>
+                <label class="gym-date-label">
+                    <span>📅</span>
+                    <input type="date" id="gym-session-date" class="gym-date-input" aria-label="Date de la séance">
+                </label>
+            </div>
+
+            <div id="workout-container" class="cards-stack"></div>
+
+            <button class="secondary-btn gym-bonus-btn" onclick="openBonusExoModal()">
+                ✨ + Exercice bonus (aujourd'hui uniquement)
+            </button>
+
+            <div class="gym-save-zone">
+                <button class="primary-btn" id="gym-save-btn" onclick="saveWorkoutSession()">Valider & Sauvegarder la séance</button>
+            </div>
+
+            <div style="text-align:center; margin-top:4px;">
+                <button class="mini-tool-btn" onclick="toggleGymAdminDrawer()" style="padding:8px 16px; border-radius:var(--radius-pill);">
+                    🛠️ Gérer ou modifier cette séance
+                </button>
+            </div>
+
+            <div id="gym-admin-drawer" class="settings-drawer">
+                <div class="program-toolbar" style="margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid var(--border);">
+                    <label class="color-picker-badge">
+                        🎨 Couleur
+                        <input type="color" id="workout-color-picker" onchange="changeCurrentWorkoutColor(this.value)">
+                    </label>
+                    <div style="display:flex; gap:6px;">
+                        <button class="mini-tool-btn" onclick="renameCurrentWorkout()">Renommer</button>
+                        <button class="mini-tool-btn danger" onclick="deleteCurrentWorkout()">Supprimer</button>
+                    </div>
+                </div>
+
+                <div style="margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid var(--border);">
+                    <label class="field-label">Programme parent</label>
+                    <select id="workout-group-select" class="machine-select" style="margin-top:4px;" onchange="moveCurrentWorkoutToGroup(this.value)"></select>
+                </div>
+
+                <div style="margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid var(--border);">
+                    <label class="field-label">Ordre des exercices de la séance</label>
+                    <div id="gym-exo-order-list" style="display:flex; flex-direction:column; gap:6px; margin-top:6px;"></div>
+                </div>
+
+                <span class="card-title">Ajouter un exercice permanent</span>
+                <div class="preset-chips-row" style="margin-top:8px;">
+                    <button class="mini-tool-btn" onclick="applyAdminPreset('force')">🏋️ Force (4×4-6 · 180s)</button>
+                    <button class="mini-tool-btn" onclick="applyAdminPreset('hyper')">💪 Hypertrophie (3×8-12 · 90s)</button>
+                    <button class="mini-tool-btn" onclick="applyAdminPreset('iso')">🎯 Isolation (3×12-15 · 60s)</button>
+                </div>
+                <div style="margin-top:8px; display:flex; flex-direction:column; gap:8px;">
+                    <button type="button" class="secondary-btn" onclick="openExercisePicker('admin')" style="display:flex; align-items:center; justify-content:center; gap:6px;">
+                        🔍 Choisir une machine (visuel &amp; muscle)
+                    </button>
+                    <input type="text" id="new-exo-title" class="clean-input" placeholder="1. Titre de l'exercice (ex: Isolation Biceps...)">
+                    <input type="text" id="new-exo-machine" class="clean-input" placeholder="2. Nom de la machine (ex: Curl biceps · Barre EZ)">
+                    <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:6px;">
+                        <input type="number" id="new-exo-sets" class="clean-input" placeholder="Séries" value="3" style="text-align:center;">
+                        <input type="number" id="new-exo-min" class="clean-input" placeholder="Min" value="8" style="text-align:center;">
+                        <input type="number" id="new-exo-max" class="clean-input" placeholder="Max" value="12" style="text-align:center;">
+                        <input type="number" id="new-exo-rest" class="clean-input" placeholder="Repos(s)" value="90" style="text-align:center;">
+                    </div>
+                    <select id="new-exo-type" class="machine-select">
+                        <option value="weight">Type : Poids + Reps (kg)</option>
+                        <option value="bodyweight">Type : Poids du corps (reps)</option>
+                        <option value="time">Type : Gainage / Temps (sec)</option>
+                    </select>
+                    <button class="secondary-btn" onclick="addExerciseToCurrentWorkout()">+ Ajouter à la séance</button>
+                </div>
             </div>
         </div>
 
@@ -598,6 +681,7 @@
                         <button onclick="downloadBackupFile()">💾 Fichier .json</button>
                         <button onclick="triggerBackupFileImport()">📂 Importer .json</button>
                     </div>
+                    <button class="secondary-btn" id="load-hosted-backup-btn" style="width:100%; padding:9px; font-size:0.8rem; margin-bottom:8px;" onclick="loadHostedBackupFile()">🔄 Charger backup.json hébergé</button>
                     <input type="file" id="backup-file-input" accept=".json,application/json" style="display:none;" onchange="handleBackupFileSelected(event)">
                     <div style="display:flex; gap:8px;">
                         <button class="primary-btn" style="flex:1; padding:10px; font-size:0.84rem;" onclick="syncToGitHub()">☁️ Sync GitHub</button>
@@ -636,14 +720,21 @@
         </div>
     </div>
 
-    <!-- MODALE DE SÉLECTION DE SÉANCE SUR LE CALENDRIER D'ACCUEIL -->
+    <!-- MODALE RÉSUMÉ DU JOUR & SÉLECTION CALENDRIER (V6.5) -->
     <div id="cal-picker-modal" class="modal-overlay" onclick="closeCalModal(event)">
-        <div class="modal-sheet" onclick="event.stopPropagation()">
+        <div class="modal-sheet modal-sheet-wide" onclick="event.stopPropagation()">
             <div class="dash-card-header" style="margin-bottom:12px;">
                 <span class="card-title" id="modal-date-title">Séance du jour</span>
                 <button class="fav-del-x" style="position:static; display:flex;" onclick="closeCalModal()">✕</button>
             </div>
-            <div id="modal-workout-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+            <div id="cal-day-summary-view" style="display:none; flex-direction:column; gap:10px;">
+                <div id="cal-day-summary-content" style="display:flex; flex-direction:column; gap:8px;"></div>
+                <button class="secondary-btn" onclick="switchCalModalToEdit()">✏️ Modifier les séances de ce jour</button>
+            </div>
+            <div id="cal-day-edit-view" style="display:flex; flex-direction:column; gap:8px;">
+                <div id="modal-workout-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+                <button class="mini-tool-btn" id="cal-back-summary-btn" style="display:none; align-self:center; margin-top:4px;" onclick="switchCalModalToSummary()">← Retour au résumé</button>
+            </div>
         </div>
     </div>
 
@@ -711,6 +802,232 @@
                     <div id="home-order-list" style="display:flex; flex-direction:column; gap:6px; margin-top:6px;"></div>
                 </div>
                 <button class="primary-btn" style="padding:11px; margin-top:4px;" onclick="saveHomeCustomization()">Enregistrer</button>
+
+                <div style="border-top:1px solid var(--border); margin-top:6px; padding-top:10px; display:flex; flex-direction:column; gap:6px;">
+                    <label class="field-label">Bibliothèque &amp; Harmonisation V6.5</label>
+                    <button type="button" class="secondary-btn" style="padding:9px; font-size:0.8rem;" onclick="runHarmonizationMigration(true)">✨ Harmoniser mes noms de machines</button>
+                    <button type="button" class="mini-tool-btn" id="restore-pre-v65-btn" style="display:none; padding:7px; text-align:center;" onclick="restorePreV65Backup()">↩️ Restaurer la sauvegarde avant migration</button>
+                </div>
+
+                <div class="cc-attribution-footer">
+                    Illustrations d'exercices : <b>Workout Guide</b> par Bryl Lim / Everkinetic — licence <b>CC BY-SA 4.0</b> (stockées en local).
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODALE STATISTIQUES & VISUEL MACHINE (V6.4) -->
+    <div id="machine-detail-modal" class="modal-overlay" onclick="closeMachineDetailModal()">
+        <div class="modal-sheet modal-sheet-wide" onclick="event.stopPropagation()">
+            <div class="dash-card-header" style="margin-bottom:10px;">
+                <div style="min-width:0; flex:1; padding-right:8px;">
+                    <span class="card-title" id="md-title" style="display:block; line-height:1.2;">Machine</span>
+                    <span class="pill" id="md-muscle-badge" style="margin-top:4px;">Muscle</span>
+                </div>
+                <button class="fav-del-x" style="position:static; display:flex;" onclick="closeMachineDetailModal()">✕</button>
+            </div>
+
+            <div class="md-visual-showcase" id="md-visual-showcase"></div>
+            <div class="md-frames-row" id="md-frames-row" style="display:none;">
+                <button class="mini-tool-btn" onclick="setModalVisualFrame(1, this)">1 · Départ</button>
+                <button class="mini-tool-btn active" onclick="setModalVisualFrame(2, this)">2 · Pic</button>
+                <button class="mini-tool-btn" onclick="setModalVisualFrame(3, this)">3 · Retour</button>
+                <button class="mini-tool-btn" id="md-anim-btn" onclick="toggleModalAnimation()">▶ Animer</button>
+            </div>
+
+            <div class="md-controls-row">
+                <select id="md-muscle-select" class="machine-select" style="flex:1; padding:7px 10px; font-size:0.78rem;" onchange="updateMachineMuscleOverride(this.value)">
+                    <option value="">Muscle : Auto</option>
+                    <option value="pec">Pecs</option>
+                    <option value="dos">Dos</option>
+                    <option value="epa">Épaules</option>
+                    <option value="bra">Bras</option>
+                    <option value="leg">Jambes</option>
+                    <option value="abs">Abdos</option>
+                </select>
+                <button class="mini-tool-btn" onclick="promptMachineCustomVisual()">🖼️ Visuel</button>
+            </div>
+
+            <input type="text" id="md-note-input" class="machine-note-input" placeholder="📝 Note machine (siège, cran, prise...)" onchange="saveModalMachineNote(this.value)">
+
+            <div class="progress-tiles-grid" id="md-kpi-grid" style="margin:10px 0;">
+                <div class="progress-tile">
+                    <span class="tile-tiny" id="md-kpi-1-lbl">1RM Max</span>
+                    <div class="tile-big" id="md-kpi-1-val">--</div>
+                </div>
+                <div class="progress-tile">
+                    <span class="tile-tiny" id="md-kpi-2-lbl">Charge Max</span>
+                    <div class="tile-big" id="md-kpi-2-val">--</div>
+                </div>
+                <div class="progress-tile">
+                    <span class="tile-tiny">Séances</span>
+                    <div class="tile-big" id="md-kpi-3-val">0</div>
+                </div>
+            </div>
+
+            <div id="md-chart-box" class="trend-chart-container empty-chart" style="height:76px;"></div>
+            <div id="md-history-list" class="machine-history-log" style="max-height:110px; overflow-y:auto;"></div>
+
+            <div class="modal-btn-row" style="margin-top:10px;">
+                <button type="button" id="md-close-btn" class="secondary-btn" style="flex:1;" onclick="event.stopPropagation(); closeMachineDetailModal()">Fermer</button>
+                <button type="button" class="primary-btn" style="flex:1.4;" onclick="event.stopPropagation(); openMachineInProgressFromModal()">📈 Voir dans Progrès</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODALE GUIDE D'ENTRAÎNEMENT RAPIDE (V6.4) -->
+    <div id="training-guide-modal" class="modal-overlay" onclick="closeTrainingGuideModal()">
+        <div class="modal-sheet modal-sheet-wide" onclick="event.stopPropagation()">
+            <div class="dash-card-header" style="margin-bottom:12px;">
+                <span class="card-title">📖 Guide rapide · Séries, Repos & RIR</span>
+                <button class="fav-del-x" style="position:static; display:flex;" onclick="closeTrainingGuideModal()">✕</button>
+            </div>
+
+            <div class="guide-blocks-stack">
+                <div class="guide-card">
+                    <div class="guide-card-title">🎯 Comprendre le RIR (Répétitions en Réserve)</div>
+                    <p>Le RIR indique combien de reps propres tu aurais encore pu faire avant l'échec technique :</p>
+                    <ul>
+                        <li><b>RIR 0-1</b> : quasi à l'échec — idéal sur machines guidées & isolation (écartés, curl, leg ext).</li>
+                        <li><b>RIR 1-2</b> : garde 1 à 2 reps propres en réserve — idéal sur gros polyarticulaires (incliné, RDL, tractions).</li>
+                        <li><b>RIR 3+</b> : série d'échauffement ou charge trop légère → augmente la charge ou les reps.</li>
+                    </ul>
+                </div>
+
+                <div class="guide-card">
+                    <div class="guide-card-title">⏱️ Temps de repos conseillés</div>
+                    <div class="guide-pills-grid">
+                        <div class="guide-pill-box">
+                            <strong>2m – 3m</strong>
+                            <span>120–180s · Gros exercices lourds (Squat, Presse, Développé, Tractions)</span>
+                        </div>
+                        <div class="guide-pill-box">
+                            <strong>1m30 – 2m</strong>
+                            <span>90–120s · Polyarticulaires moyens (Rowing, Militaire, Dips)</span>
+                        </div>
+                        <div class="guide-pill-box">
+                            <strong>60s – 90s</strong>
+                            <span>Isolation & Abdos (Élévations, Curl, Extensions, Mollets)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="guide-card">
+                    <div class="guide-card-title">📈 Séries, Reps & Double Progression</div>
+                    <p>Exemple <b>4×6-8 Reps · RIR 1-2</b> : garde le même poids tant que tu n'as pas validé <b>8 reps sur toutes les séries</b>. Dès que toutes les séries atteignent le haut de la fourchette, monte la charge d'un cran (<b>+1 à +2.5 kg</b>) et repars à 6 reps.</p>
+                </div>
+
+                <div class="guide-card">
+                    <div class="guide-card-title">📊 Volume hebdomadaire cible</div>
+                    <p>Pour progresser durablement sans cramer la récupération : vise <b>10 à 16 séries effectives par muscle et par semaine</b> (hors échauffement), réparties sur 2 séances.</p>
+                </div>
+            </div>
+
+            <button class="primary-btn" style="margin-top:14px;" onclick="closeTrainingGuideModal()">Compris 👍</button>
+        </div>
+    </div>
+
+    <!-- MODALE EXERCICE BONUS ÉPHÉMÈRE (V6.4) -->
+    <div id="bonus-exo-modal" class="modal-overlay" onclick="closeBonusExoModal()">
+        <div class="modal-sheet" onclick="event.stopPropagation()">
+            <div class="dash-card-header" style="margin-bottom:10px;">
+                <span class="card-title">✨ Exercice bonus (aujourd'hui)</span>
+                <button class="fav-del-x" style="position:static; display:flex;" onclick="closeBonusExoModal()">✕</button>
+            </div>
+            <p style="font-size:0.76rem; color:var(--text-muted); margin-bottom:10px; line-height:1.4;">
+                Ajouté uniquement à la séance d'aujourd'hui (tes stats et PRs seront enregistrés, sans modifier ton programme).
+            </p>
+            <div class="preset-chips-row" style="margin-bottom:8px;">
+                <button class="mini-tool-btn" onclick="applyBonusPreset('force')">🏋️ Force</button>
+                <button class="mini-tool-btn" onclick="applyBonusPreset('hyper')">💪 Hyper</button>
+                <button class="mini-tool-btn" onclick="applyBonusPreset('iso')">🎯 Iso</button>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:8px;">
+                <button type="button" class="secondary-btn" onclick="openExercisePicker('bonus')" style="display:flex; align-items:center; justify-content:center; gap:6px; padding:10px;">
+                    🔍 Choisir dans le catalogue visuel
+                </button>
+                <input type="text" id="bonus-exo-name" class="clean-input" placeholder="Ou tape un nom libre (ex: Mollets · Presse)">
+                <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:6px;">
+                    <input type="number" id="bonus-exo-sets" class="clean-input" placeholder="Séries" value="3" style="text-align:center;">
+                    <input type="number" id="bonus-exo-min" class="clean-input" placeholder="Min" value="10" style="text-align:center;">
+                    <input type="number" id="bonus-exo-max" class="clean-input" placeholder="Max" value="15" style="text-align:center;">
+                    <input type="number" id="bonus-exo-rest" class="clean-input" placeholder="Repos" value="75" style="text-align:center;">
+                </div>
+                <select id="bonus-exo-type" class="machine-select">
+                    <option value="weight">Type : Poids + Reps (kg)</option>
+                    <option value="bodyweight">Type : Poids du corps (reps)</option>
+                    <option value="time">Type : Gainage / Temps (sec)</option>
+                </select>
+            </div>
+            <div class="modal-btn-row">
+                <button class="secondary-btn" style="flex:1;" onclick="closeBonusExoModal()">Annuler</button>
+                <button class="primary-btn" style="flex:1.6;" onclick="confirmAddBonusExercise()">Ajouter aujourd'hui</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODALE CRÉATION / ÉDITION PROGRAMME (V6.4) -->
+    <div id="program-group-modal" class="modal-overlay" onclick="closeProgramGroupModal()">
+        <div class="modal-sheet modal-sheet-wide" onclick="event.stopPropagation()">
+            <div class="dash-card-header" style="margin-bottom:10px;">
+                <span class="card-title" id="pg-modal-title">Nouveau Programme</span>
+                <button class="fav-del-x" style="position:static; display:flex;" onclick="closeProgramGroupModal()">✕</button>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:10px;">
+                <div>
+                    <label class="field-label">Nom du programme (ex: PPL + UL, Abdos Maison, Pecs...)</label>
+                    <input type="text" id="pg-title-input" class="clean-input" placeholder="Ex: Abdos Maison">
+                </div>
+                <div>
+                    <label class="field-label">Description courte</label>
+                    <input type="text" id="pg-sub-input" class="clean-input" placeholder="Ex: Gainage & Sangle abdominale">
+                </div>
+                <div style="display:flex; align-items:center; justify-content:space-between;">
+                    <label class="field-label" style="margin:0;">Couleur du programme</label>
+                    <input type="color" id="pg-color-input" value="#005AA0" style="width:36px; height:28px; border:none; background:transparent; cursor:pointer;">
+                </div>
+                <div>
+                    <label class="field-label">Séances incluses (coche pour rattacher à ce programme)</label>
+                    <div id="pg-days-checklist" class="pg-days-checklist"></div>
+                </div>
+            </div>
+            <div class="modal-btn-row" style="margin-top:14px;">
+                <button class="mini-tool-btn danger" id="pg-delete-btn" style="display:none; padding:10px 12px;" onclick="deleteEditedProgramGroup()">Supprimer</button>
+                <button class="secondary-btn" style="flex:1;" onclick="closeProgramGroupModal()">Annuler</button>
+                <button class="primary-btn" style="flex:1.5;" onclick="saveProgramGroupModal()">Enregistrer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODALE SÉLECTEUR VISUEL D'EXERCICE (V6.5) -->
+    <div id="exercise-picker-modal" class="modal-overlay" onclick="closeExercisePicker()">
+        <div class="modal-sheet modal-sheet-wide" onclick="event.stopPropagation()" style="max-height:88vh; display:flex; flex-direction:column;">
+            <div class="dash-card-header" style="margin-bottom:8px;">
+                <span class="card-title" id="ep-modal-title">🔍 Choisir une machine</span>
+                <button class="fav-del-x" style="position:static; display:flex;" onclick="closeExercisePicker()">✕</button>
+            </div>
+            <input type="search" id="ep-search-input" class="clean-input" placeholder="Chercher par nom ou synonyme (ex: butterfly, rdl, dos...)" oninput="renderExercisePickerGrid()" style="margin-bottom:8px;">
+            <div class="muscle-filter-pills" id="ep-muscle-filters" style="margin-bottom:6px;">
+                <button class="filter-pill active" onclick="setPickerMuscle('all', this)">Tout</button>
+                <button class="filter-pill" onclick="setPickerMuscle('pec', this)">Pecs</button>
+                <button class="filter-pill" onclick="setPickerMuscle('dos', this)">Dos</button>
+                <button class="filter-pill" onclick="setPickerMuscle('epa', this)">Épaules</button>
+                <button class="filter-pill" onclick="setPickerMuscle('bra', this)">Bras</button>
+                <button class="filter-pill" onclick="setPickerMuscle('leg', this)">Jambes</button>
+                <button class="filter-pill" onclick="setPickerMuscle('abs', this)">Abdos</button>
+            </div>
+            <div class="muscle-filter-pills" id="ep-equip-filters" style="margin-bottom:10px;">
+                <button class="filter-pill active" onclick="setPickerEquip('all', this)">Tous équipements</button>
+                <button class="filter-pill" onclick="setPickerEquip('machine', this)">Machine</button>
+                <button class="filter-pill" onclick="setPickerEquip('cable', this)">Poulie</button>
+                <button class="filter-pill" onclick="setPickerEquip('dumbbell', this)">Haltères</button>
+                <button class="filter-pill" onclick="setPickerEquip('barbell', this)">Barre</button>
+                <button class="filter-pill" onclick="setPickerEquip('smith', this)">Smith</button>
+                <button class="filter-pill" onclick="setPickerEquip('bodyweight', this)">Poids du corps</button>
+            </div>
+            <div id="ep-grid" class="machine-catalog-grid" style="overflow-y:auto; flex:1; padding-right:2px;"></div>
+            <div class="ep-footer-bar" style="margin-top:10px; padding-top:8px; border-top:1px solid var(--border); display:flex; gap:8px;">
+                <button type="button" class="secondary-btn" style="flex:1; padding:9px; font-size:0.8rem;" onclick="pickCustomExerciseFromSearch()">+ Créer un exercice personnalisé</button>
             </div>
         </div>
     </div>
@@ -758,6 +1075,7 @@
     </nav>
 
     <script src="programData.js"></script>
+    <script src="exerciseCatalog.js"></script>
     <script src="app.js"></script>
 </body>
 </html>
