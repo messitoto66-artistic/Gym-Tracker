@@ -1,6 +1,6 @@
 {
   "version": "5.0",
-  "updatedAt": "03/12/2026 18:26:12",
+  "updatedAt": "05/12/2026 12:04:44",
   "homeConfig": {
     "userName": "Galouuu",
     "title": "MOOONSTRE",
@@ -5843,6 +5843,44 @@
       "meals": []
     },
     "2026-12-03": {
+      "water": 0,
+      "kcal": 0,
+      "prot": 0,
+      "carbs": 0,
+      "fats": 0,
+      "meals": []
+    },
+    "2026-12-04": {
+      "water": 0,
+      "kcal": 1886,
+      "prot": 96,
+      "carbs": 244,
+      "fats": 32,
+      "meals": [
+        {
+          "name": "🍝 Steak 5% & Pâtes",
+          "kcal": 720,
+          "prot": 45,
+          "carbs": 90,
+          "fats": 16
+        },
+        {
+          "name": "🍝 Steak 5% & Pâtes",
+          "kcal": 720,
+          "prot": 45,
+          "carbs": 90,
+          "fats": 16
+        },
+        {
+          "name": "Cookie CROUS",
+          "kcal": 446,
+          "prot": 6,
+          "carbs": 64,
+          "fats": 0
+        }
+      ]
+    },
+    "2026-12-05": {
       "water": 0,
       "kcal": 0,
       "prot": 0,
